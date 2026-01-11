@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product #{{ prod_id }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f4f8;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav {
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #edf2f7;
+            border-radius: 5px;
+        }
+        nav a {
+            margin-right: 15px;
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .post-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .post-card h2 {
+            margin-top: 0;
+            color: #2d3748;
+        }
+        .post-id {
+            background: #4299e1;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .not-found {
+            background: #fed7d7;
+            border: 1px solid #fc8181;
+            color: #c53030;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .not-found h2 {
+            margin-top: 0;
+        }
+        .info-box {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        code {
+            background: #edf2f7;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        .nav-posts {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .nav-posts a {
+            padding: 10px 20px;
+            background: #edf2f7;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav-posts a:hover {
+            background: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/links">URL Builder</a>
+        </nav>
+
+        <span class="post-id">Product ID: {{ prod_id }}</span>
+
+       {% if product %}
+    <h2>Category: {{ category_name | capitalize }}</h2>
+    <p><b>Product ID:</b> {{ product_id }}</p>
+    <p><b>Name:</b> {{ product.name }}</p>
+    <p><b>Price:</b> {{ product.price }}</p>
+{% else %}
+    <h2>Product Not Found</h2>
+    <p>Category: {{ category_name }}</p>
+{% endif %}
+<br><br>
+        <div>
+          <a href="/category/electronics/product/1">Electronics</a>
+            <a href="/category/accessories/product/3">Accesseries</a>
+        </div>
+</body>
+</html>

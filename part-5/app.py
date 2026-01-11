@@ -18,11 +18,11 @@ app = Flask(__name__)
 # =============================================================================
 
 PERSONAL_INFO = {
-    'name': 'Your Name',
-    'title': 'Web Developer',
+    'name': 'Amruta Panchbhai',
+    'title': 'Full Stack Developer',
     'bio': 'A passionate developer learning Flask and web development.',
-    'email': 'your.email@example.com',
-    'github': 'https://github.com/yourusername',
+    'email': 'amrutapanchbhai21@gmail.com',
+    'github': 'https://github.com/amruta2120',
     'linkedin': 'https://linkedin.com/in/yourusername',
 }
 
@@ -36,8 +36,8 @@ SKILLS = [
 
 PROJECTS = [
     {'id': 1, 'name': 'Personal Website', 'description': 'A Flask-powered personal portfolio website.', 'tech': ['Python', 'Flask', 'HTML', 'CSS'], 'status': 'Completed'},
-    {'id': 2, 'name': 'Todo App', 'description': 'A simple task management application.', 'tech': ['Python', 'Flask', 'SQLite'], 'status': 'In Progress'},
-    {'id': 3, 'name': 'Weather Dashboard', 'description': 'Display weather data from an API.', 'tech': ['Python', 'Flask', 'API'], 'status': 'Planned'},
+    {'id': 2, 'name': 'EventCloud', 'description': 'It is a work like a event planner in this we can store our event data and show reports stored photos and send notifications.', 'tech': ['HTML', 'PHP', 'MYSQL'], 'status': 'In Progress'},
+    {'id': 3, 'name': 'HerHealth - AI', 'description': 'In this project user can give answer according their expiriance and got to know if they have pcos or not through a graph.', 'tech': ['Python', 'Flask', 'API','ML'], 'status': 'Planned'},
 ]
 
 
@@ -69,6 +69,9 @@ def project_detail(project_id):
             break
     return render_template('project_detail.html', info=PERSONAL_INFO, project=project, project_id=project_id)
 
+@app.route('/blog')
+def blog():
+    return render_template('blog.html', info=PERSONAL_INFO)
 
 @app.route('/contact')
 def contact():

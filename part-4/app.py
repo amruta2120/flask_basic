@@ -7,7 +7,7 @@ How to Run:
 3. Try different URLs like /user/YourName or /post/123
 """
 
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
@@ -52,8 +52,69 @@ def show_links():
         'user_bob': url_for('user_profile', username='Bob'),
         'post_1': url_for('show_post', post_id=1),
         'post_2': url_for('show_post', post_id=2),
+        'prod_1': url_for('show_product', prod_id=1),
+        'prod_2': url_for('show_product', prod_id=2),
+        'prod_3': url_for('show_product', prod_id=3),
+        'cat_ele':url_for('category_product', category_name='electronics', product_id=1),
+        'cat_acc': url_for(
+    'category_product',
+    category_name='accessories',
+    product_id=3
+)
     }
     return render_template('links.html', links=links)
+
+@app.route('/product/<int:prod_id>')
+def show_product(prod_id):
+    products = {   # Simulated product data
+        1: {'name': 'TV', 'price': 'Rs. 20,000'},
+        2: {'name': 'Laptop', 'price': 'Rs. 45,000'},
+        3: {'name': 'RAM', 'price': 'Rs. 15,000'}
+    }
+
+    prod = products.get(prod_id)  # get product or None
+
+    return render_template('product.html', product=prod, prod_id=prod_id)
+
+# 4.2
+@app.route('/category/<category_name>/product/<int:product_id>')
+def category_product(category_name, product_id):
+
+    products = {
+        'electronics': {
+            1: {'name': 'TV', 'price': 'Rs. 20,000'},
+            2: {'name': 'Laptop', 'price': 'Rs. 45,000'}
+        },
+        'accessories': {
+            3: {'name': 'RAM', 'price': 'Rs. 15,000'},
+            4: {'name': 'Mouse', 'price': 'Rs. 800'}
+        }
+    }
+
+    category = products.get(category_name)
+    product = None
+
+    if category:
+        product = category.get(product_id)
+
+    return render_template(
+        'category_product.html',
+        category_name=category_name,
+        product=product,
+        product_id=product_id
+    )
+
+#4.3
+@app.route('/search/<query>')
+def search(query):
+    return render_template('search.html', query=query)
+
+@app.route('/search', methods=['GET', 'POST'])
+def search_form():
+    if request.method == 'POST':
+        query = request.form.get('query')
+        return redirect(url_for('search', query=query))
+    return render_template('search.html')
 
 
 if __name__ == '__main__':

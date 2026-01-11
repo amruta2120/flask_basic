@@ -130,6 +130,35 @@
                 <td><code>{{ links.post_2 }}</code></td>
                 <td><a href="{{ links.post_2 }}">Visit</a></td>
             </tr>
+             <tr>
+                <td><code>url_for('show_product', prod_id=1)</code></td>
+                <td><code>{{ links.prod_1 }}</code></td>
+                <td><a href="{{ links.prod_1 }}">Visit</a></td>
+            </tr>
+             <tr>
+                <td><code>url_for('show_product', prod_id=2)</code></td>
+                <td><code>{{ links.prod_2 }}</code></td>
+                <td><a href="{{ links.prod_2 }}">Visit</a></td>
+            </tr>
+             <tr>
+                <td><code>url_for('show_product', prod_id=3)</code></td>
+                <td><code>{{ links.prod_3 }}</code></td>
+                <td><a href="{{ links.prod_3 }}">Visit</a></td>
+            </tr>
+             <tr>
+                <td><code> url_for('category_product',
+            category_name='electronics',
+            product_id=1)</code></td>
+                <td><code>{{ links.cat_ele }}</code></td>
+                <td><a href="{{ links.cat_ele }}">Visit</a></td>
+            </tr>
+            <tr>
+                <td><code> url_for('category_product',
+            category_name='electronics',
+            product_id=3)</code></td>
+                <td><code>{{ links.cat_acc }}</code></td>
+                <td><a href="{{ links.cat_acc }}">Visit</a></td>
+            </tr>
         </table>
 
         <h2>Using url_for() in Python</h2>

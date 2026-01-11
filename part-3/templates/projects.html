@@ -98,11 +98,12 @@
 </head>
 <body>
     <div class="container">
-        <nav>
+         <nav>
             <a href="/">Home</a>
             <a href="/profile">Profile</a>
             <a href="/skills">Skills</a>
             <a href="/projects">Projects</a>
+             <a href="/grades">Grades</a>
         </nav>
 
         <h1>My Projects</h1>
@@ -141,9 +142,9 @@ project_list = [<br>
         <p>In Jinja2, you can access dictionary values with dot notation:</p>
 
         <div class="code-example">
-{{ project.name }}<br>
-{{ project.status }}<br>
-{{ project.tech }}
+            {% for project in projects %}
+            {{ project.name }} - {{ project.status }} - {{ project.tech }}
+            {% endfor %}
         </div>
 
         <h2>As a Table</h2>

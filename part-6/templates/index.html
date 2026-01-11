@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+    <style>
+        /* Add this to style.css for basic styling */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+
+<h2>My Tasks</h2>
+
+<form action="/add" method="post">
+    <input type="text" name="newTask" placeholder="New task">
+    <button type="submit">Add</button>
+</form>
+
+<form method="post">
+    <ul>
+        {% for task in tasks %}
+        <li>
+            <input type="checkbox" name="taskCheckbox" value="{{ loop.index }}">
+            {{ task }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <button formaction="/complete" type="submit">Mark Completed</button>
+    <button formaction="/delete" type="submit">Delete Selected</button>
+</form>
+
+</body>
+</html>

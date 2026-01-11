@@ -81,6 +81,7 @@
             <a href="/profile">Profile</a>
             <a href="/skills">Skills</a>
             <a href="/projects">Projects</a>
+             <a href="/grades">Grades</a>
         </nav>
 
         <h1>User Profile</h1>
@@ -91,6 +92,12 @@
             <h2>{{ name }}</h2>
             <div class="profile-item">
                 <span>Age:</span> {{ age }} years old
+            </div>
+            <div class="profile-item">
+                <span>Email:</span> {{ email }} 
+            </div>
+            <div class="profile-item">
+                <span>City:</span> {{ city }} 
             </div>
             <div class="profile-item">
                 <span>Course:</span> {{ course }}
@@ -113,6 +120,8 @@
 return render_template('profile.html',<br>
 &nbsp;&nbsp;&nbsp;&nbsp;name='Sarah',<br>
 &nbsp;&nbsp;&nbsp;&nbsp;age=22,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;email=sarah@gmail.com,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;city=nsk,<br>
 &nbsp;&nbsp;&nbsp;&nbsp;course='Web Development',<br>
 &nbsp;&nbsp;&nbsp;&nbsp;is_enrolled=True)
         </div>
